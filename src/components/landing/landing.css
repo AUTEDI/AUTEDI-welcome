@@ -3302,10 +3302,21 @@
 
 /* 카드 높이를 꽉 채움 — 폼이 더 길면 iframe 안에서 스크롤 */
 .consult__tally {
-  display: block;
+  /* 폼 위쪽 로고(150px) + 여백(50px). Tally 에서 로고를 지우면 0px 로 바꿀 것 */
+  --tally-crop: 200px;
+  position: relative;
   flex: 1;
   width: 100%;
   min-height: 560px;
+  overflow: hidden;
+}
+
+.consult__tally iframe {
+  position: absolute;
+  top: calc(-1 * var(--tally-crop));
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--tally-crop));
   border: 0;
 }
 

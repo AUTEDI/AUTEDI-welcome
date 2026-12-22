@@ -4,16 +4,13 @@ import { TALLY_EMBED_URL, TALLY_URL, external } from "../config";
 /*
  * Tally 폼을 페이지 안에 바로 띄움.
  * 카드 높이를 왼쪽 내용과 위·아래 맞추고, 폼이 더 길면 폼 안에서 스크롤됨.
+ * 폼 맨 위의 로고·여백은 Tally 임베드 옵션으로 못 빼서 위로 밀어 올려 가림 (landing.css --tally-crop).
  */
 function TallyEmbed() {
   return (
-    <iframe
-      className="consult__tally"
-      src={TALLY_EMBED_URL}
-      title="AUTEDI 무료 상담 신청"
-      loading="lazy"
-      frameBorder="0"
-    />
+    <div className="consult__tally">
+      <iframe src={TALLY_EMBED_URL} title="AUTEDI 무료 상담 신청" loading="lazy" frameBorder="0" />
+    </div>
   );
 }
 
