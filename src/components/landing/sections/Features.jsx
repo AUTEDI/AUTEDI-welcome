@@ -1,7 +1,7 @@
 import { useCallback, useRef } from "react";
 import essayUrl from "../assets/sample-essay.jpg";
 import { Check, Cursor, DocIcon, FigmaIcon, InfoIcon, MonitorIcon, XIcon } from "../icons";
-import { draw, hide, pop, resetUnderline, rise, soft, underline, useSequence } from "../motion";
+import { click, hide, pop, press, resetUnderline, rise, soft, underline, useSequence } from "../motion";
 
 /* 각 카드 아래 미니 화면 — Figma 실제 화면을 축소해서 옮김. 카드가 화면에 들어오면 한 번씩 재생 */
 function useCardMotion(run) {
@@ -264,83 +264,64 @@ function HistoryScreen() {
   );
 }
 
-/* 5. 성장 리포트 (Figma: PROGRESS TRACKER · 영역별 오류 감소 추이) */
-const SERIES = [
-  { name: "문법 및 철자", color: "#4c5ae0", values: [6, 6, 6, 5, 3, 1] },
-  { name: "어휘 및 표현", color: "#7b87e9", values: [6, 6, 5, 6, 5, 4] },
-  { name: "문장 구성", color: "#1e255f", values: [2, 2, 1, 3, 1, 0] },
-  { name: "내용 및 요약", color: "#a7aff0", values: [5, 4, 3, 3, 2, 0] },
-];
-
-function ReportScreen() {
+/* 5. PDF 저장 — 저장 버튼을 누르면 첨삭된 학습지가 PDF 파일로 내려옴 */
+function PdfScreen() {
   const ref = useCardMotion(
     useCallback((q, root) => {
-      const lines = [...root.querySelectorAll("[data-line]")];
-      const dots = [...root.querySelectorAll("[data-dot]")];
-      lines.forEach((l) => {
-        l.getAnimations().forEach((a) => a.cancel());
-        l.style.strokeDashoffset = "1";
+      const button = root.querySelector("[data-button]");
+      const cursor = root.querySelector("[data-cursor]");
+      const file = root.querySelector("[data-file]");
+      hide(file);
+      q.at(1000, () => {
+        click(cursor, 500);
+        press(button, 500);
       });
-      dots.forEach(hide);
-      q.at(300, () => {
-        lines.forEach((l, i) => q.at(i * 140, () => draw(l, 1100)));
-        q.at(700, () => dots.forEach((el, i) => q.at(i * 25, () => pop(el, 0.4, 260))));
-      });
+      q.at(1500, () => soft(file, 0.96, 700, -14));
+      q.loop(5600);
     }, [])
   );
 
-  const x = (i) => 36 + i * 56;
-  const y = (v) => 128 - v * 18;
-
   return (
-    <div ref={ref} className="sol sol--report">
-      <div className="sol__chart-head">
-        <b>PROGRESS TRACKER · 영역별 오류 감소 추이</b>
-        <span className="sol__select">최근 3개월</span>
+    <div ref={ref} className="sol sol--pdf">
+      <div className="pdf-doc">
+        <div className="essay">
+          <img src={essayUrl} alt="" />
+          {PDF_MARKS.map((m) => (
+            <span key={m.label} className="essay__mark essay__mark--fix" style={m.box}>
+              <i className="essay__line" />
+              <em>{m.label}</em>
+            </span>
+          ))}
+        </div>
       </div>
-      <div className="sol__legend">
-        <span className="sol__legend-all">전체</span>
-        {SERIES.map((s) => (
-          <span key={s.name}>
-            <i style={{ background: s.color }} />
-            {s.name}
+      <div className="pdf-side">
+        <b>Book Summary</b>
+        <span className="pdf-side__meta">김민지 학생 · 첨삭 완료</span>
+        <span className="pdf-btn" data-button>
+          PDF 저장하기
+          <span className="pdf-btn__cursor" data-cursor>
+            <Cursor />
           </span>
-        ))}
+        </span>
+        <span className="pdf-file" data-file>
+          <i>PDF</i>
+          <span>
+            <b>Book Summary.pdf</b>
+            <em>
+              <Check size={11} /> 저장 완료
+            </em>
+          </span>
+        </span>
       </div>
-      <svg viewBox="0 0 340 146" className="sol__svg" aria-hidden="true">
-        {[0, 2, 4, 6].map((v) => (
-          <g key={v}>
-            <line x1="26" x2="330" y1={y(v)} y2={y(v)} stroke="#e5e7ef" />
-            <text x="12" y={y(v) + 3} fontSize="8" fill="#9ca3b5">
-              {v}
-            </text>
-          </g>
-        ))}
-        {SERIES.map((s) => (
-          <g key={s.name}>
-            <path
-              data-line
-              pathLength="1"
-              d={`M${s.values.map((v, i) => `${x(i)} ${y(v)}`).join(" L")}`}
-              fill="none"
-              stroke={s.color}
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-              strokeDasharray="1"
-              strokeDashoffset="0"
-            />
-            {s.values.map((v, i) => (
-              <circle key={i} data-dot cx={x(i)} cy={y(v)} r="2.6" fill={s.color} />
-            ))}
-          </g>
-        ))}
-      </svg>
-      <p className="sol__hint">
-        <InfoIcon size={11} /> 그래프를 클릭하면 날짜별 상세 기록을 확인할 수 있어요.
-      </p>
     </div>
   );
 }
+
+const PDF_MARKS = [
+  { label: "gathered", box: { left: "79.9%", top: "6.8%", width: "9%", height: "2.2%" } },
+  { label: "adventure", box: { left: "62.5%", top: "13.1%", width: "13.2%", height: "2.4%" } },
+  { label: "flew", box: { left: "38.5%", top: "22.8%", width: "7.3%", height: "2.7%" } },
+];
 
 /* 6. 선생님 관리 (Figma: 선생님 관리) */
 const TEACHERS = [
@@ -411,9 +392,9 @@ const FEATURES = [
     Screen: HistoryScreen,
   },
   {
-    title: "성장 리포트",
-    desc: "영역별 오류 변화를 한 그래프로. 기간을 바꿔가며 학생이 어디서 늘었는지 확인해요.",
-    Screen: ReportScreen,
+    title: "PDF 저장",
+    desc: "첨삭이 끝난 학습지를 PDF 파일로 바로 저장해요. 출력하거나 공유하기도 편해요.",
+    Screen: PdfScreen,
   },
   {
     title: "선생님 관리",

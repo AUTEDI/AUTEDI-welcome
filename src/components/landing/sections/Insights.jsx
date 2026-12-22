@@ -1,7 +1,7 @@
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import essayUrl from "../assets/sample-essay.jpg";
-import { Check, FigmaIcon } from "../icons";
-import { useMarquee } from "../motion";
+import { Check, Chevron, FigmaIcon } from "../icons";
+import { EASE_SOFT, hide, soft, useMarquee, useSequence } from "../motion";
 
 /* 1. 4개 영역 고정 기준 — 태그 구름 */
 const AREA_TAGS = ["문법 및 철자", "어휘 및 표현", "문장 구성", "내용 및 요약"];
@@ -74,31 +74,88 @@ function InsightCards() {
   );
 }
 
-/* 3. 100단어당 오류 수 — 4개 영역 미니 차트 */
-const SPARKS = [
-  { name: "문법 및 철자", d: "M4 6 L20 12 L36 10 L52 20 L68 24", v: "2.8", color: "#4c5ae0" },
-  { name: "어휘 및 표현", d: "M4 10 L20 9 L36 14 L52 15 L68 19", v: "1.9", color: "#7b87e9" },
-  { name: "문장 구성", d: "M4 8 L20 14 L36 12 L52 16 L68 18", v: "2.1", color: "#1e255f" },
-  { name: "내용 및 요약", d: "M4 14 L20 13 L36 17 L52 18 L68 22", v: "1.2", color: "#a7aff0" },
+/* 3. 성장 리포트 — Figma 학생 관리 '그래프 수정': 지난달 vs 이번 달 영역별 막대그래프 */
+const GROWTH = [
+  { name: "문법 및 철자", prev: 6.0, now: 4.6 },
+  { name: "어휘 및 표현", prev: 3.8, now: 3.2 },
+  { name: "문장 구성", prev: 4.4, now: 3.8 },
+  { name: "내용 및 요약", prev: 1.5, now: 1.7 },
 ];
+const GROWTH_MAX = 8;
+const GROWTH_TICKS = [8, 6, 4, 2, 0];
 
-function AreaSparks() {
+function GrowthReport() {
+  const ref = useRef(null);
+  const run = useCallback((q, root) => {
+    const bars = [...root.querySelectorAll("[data-bar]")];
+    const rates = [...root.querySelectorAll("[data-rate]")];
+    bars.forEach((el) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.style.transform = "scaleY(0)";
+    });
+    rates.forEach(hide);
+    bars.forEach((el, i) =>
+      q.at(300 + i * 110, () =>
+        el.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], {
+          duration: 800,
+          easing: EASE_SOFT,
+          fill: "forwards",
+        })
+      )
+    );
+    rates.forEach((el, i) => q.at(1300 + i * 120, () => soft(el, 0.95, 500, 4)));
+  }, []);
+  useSequence(ref, run);
+
   return (
-    <div className="ins ins--sparks">
-      <div className="ins__panel">
-        <div className="ins__panel-head">
-          <b>김민서 · 성장 리포트</b>
-          <span>최근 3개월</span>
+    <div ref={ref} className="ins ins--growth">
+      <div className="growth">
+        <b className="growth__title">PROGRESS TRACKER</b>
+        <div className="growth__period">
+          <span>비교 기간</span>
+          <em>
+            2026년 10월 <Chevron size={10} />
+          </em>
+          <span>vs</span>
+          <em className="is-now">
+            2026년 11월 <Chevron size={10} />
+          </em>
         </div>
-        {SPARKS.map((s) => (
-          <div key={s.name} className="ins__spark">
-            <span>{s.name}</span>
-            <svg viewBox="0 0 72 28" aria-hidden="true">
-              <path d={s.d} fill="none" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <b>{s.v}</b>
+        <p className="growth__unit">100문장당 평균 오류 수</p>
+        <div className="growth__plot">
+          {GROWTH_TICKS.map((t) => (
+            <span key={t} className="growth__tick" style={{ bottom: `${(t / GROWTH_MAX) * 100}%` }}>
+              {t}
+            </span>
+          ))}
+          <div className="growth__groups">
+            {GROWTH.map((g) => (
+              <div key={g.name} className="growth__group">
+                <span className="growth__bar" style={{ height: `${(g.prev / GROWTH_MAX) * 100}%` }}>
+                  <em>{g.prev.toFixed(1)}</em>
+                  <i data-bar />
+                </span>
+                <span className="growth__bar is-now" style={{ height: `${(g.now / GROWTH_MAX) * 100}%` }}>
+                  <em>{g.now.toFixed(1)}</em>
+                  <i data-bar />
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+        <div className="growth__labels">
+          {GROWTH.map((g) => {
+            const rate = Math.round(((g.now - g.prev) / g.prev) * 100);
+            return (
+              <span key={g.name}>
+                <b>{g.name}</b>
+                <em className={rate < 0 ? "is-down" : "is-up"} data-rate>
+                  {rate < 0 ? "↓" : "↑"} {Math.abs(rate)}%
+                </em>
+              </span>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -191,7 +248,7 @@ function Permissions() {
 const CARDS = [
   { title: "4개 영역 고정 기준", desc: "모든 선생님이 같은 기준으로 첨삭하고, 같은 기준으로 기록이 남아요", Visual: AreaTags },
   { title: "AI 인사이트", desc: "반복되는 실수와 우선 학습 영역, 다음 수업 코칭 포인트까지", Visual: InsightCards },
-  { title: "100단어당 오류 수", desc: "글 길이가 달라도 비교할 수 있게 보정한 영역별 변화 그래프", Visual: AreaSparks },
+  { title: "성장 리포트", desc: "지난달과 이번 달의 영역별 오류를 막대그래프로 한눈에 비교해요", Visual: GrowthReport },
   { title: "원본은 그대로", desc: "AI 첨삭은 원본 위 별도 레이어로 표시돼 학습지가 보존돼요", Visual: LayerView },
   { title: "학생별 자동 누적", desc: "최종 저장한 첨삭이 학생마다 쌓여 인수인계 없이 이어서 지도", Visual: StudentFeed },
   { title: "안심하고 쓰는 권한 구조", desc: "선생님 관리는 원장님 계정에만, 데이터는 기관마다 분리", Visual: Permissions },

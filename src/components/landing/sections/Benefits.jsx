@@ -3,7 +3,7 @@ import essayUrl from "../assets/sample-essay.jpg";
 import { Cursor, LogoMark, UploadIcon } from "../icons";
 import { EASE_SOFT, click, countUp, hide, press, soft, useSequence } from "../motion";
 
-/* 1. 사진 한 장 → 3분 첨삭 : 학습지를 누르면 첨삭 결과가 양옆에서 튀어나옴 */
+/* 1. 사진 한 장 → 1분 첨삭 : 학습지를 누르면 첨삭 결과가 양옆에서 튀어나옴 */
 function UploadDiagram() {
   const ref = useRef(null);
   const run = useCallback((q, root) => {
@@ -204,8 +204,8 @@ function AllInOneDiagram() {
 }
 
 const ITEMS = [
-  { title: ["사진 한 장으로,", "3분 안에 첨삭 완성"], Diagram: UploadDiagram },
-  { title: ["선생님이 바뀌어도,", "학생 기록은 그대로"], Diagram: RecordDiagram },
+  { title: ["사진 한 장으로,", "1분 안에 첨삭 완성"], Diagram: UploadDiagram },
+  { title: ["선생님이 바뀌어도,", "일관성 있는 기록"], Diagram: RecordDiagram },
   { title: ["첨삭과 관리를 한 곳에,", "줄어드는 업무량"], Diagram: AllInOneDiagram },
 ];
 

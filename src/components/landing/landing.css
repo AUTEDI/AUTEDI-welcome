@@ -2573,74 +2573,128 @@
   white-space: nowrap;
 }
 
-/* 성장 리포트 */
-.sol__chart-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+/* PDF 저장 */
+.sol--pdf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  height: 280px;
+  padding: 20px 20px 0;
 }
 
-.sol__chart-head b {
+.pdf-doc {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--gray-100);
+}
+
+.pdf-doc .essay__mark em {
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.pdf-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding-bottom: 20px;
+}
+
+.pdf-side > b {
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 16px;
   font-weight: 600;
 }
 
-.sol__select {
-  padding: 4px 10px;
-  border: 1px solid var(--line-strong);
+.pdf-side__meta {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pdf-btn {
+  position: relative;
+  margin-top: 16px;
+  padding: 10px 18px;
   border-radius: 8px;
-  color: var(--ink);
-  font-size: 11px;
+  background: var(--brand-500);
+  color: var(--gray-white);
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.sol__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+.pdf-btn__cursor {
+  position: absolute;
+  right: -8px;
+  bottom: -14px;
 }
 
-.sol__legend span {
-  display: inline-flex;
+.pdf-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--gray-white);
+  box-shadow: var(--shadow-float);
+}
+
+.pdf-file > i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 38px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--red-50);
+  color: var(--red-500);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.pdf-file > span {
+  min-width: 0;
+}
+
+.pdf-file b {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-file em {
+  display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--gray-100);
-  color: var(--ink-2);
-  font-size: 10.5px;
+  color: var(--brand-500);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
 }
 
-.sol__legend i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.sol__legend .sol__legend-all {
-  background: var(--gray-600);
-  color: var(--gray-white);
-}
-
-.sol__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 6px;
-}
-
-.sol__hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--gray-100);
-  color: var(--muted);
-  font-size: 10.5px;
+@media (max-width: 480px) {
+  .sol--pdf { gap: 14px; padding: 16px 14px 0; }
+  .pdf-doc .essay { width: 180%; margin-left: -80%; }
+  .pdf-side > b { font-size: 14px; }
+  .pdf-side__meta { font-size: 11px; }
+  .pdf-btn { padding: 9px 12px; font-size: 12px; }
+  .pdf-file { gap: 8px; padding: 8px; }
+  .pdf-file > i { display: none; }
+  .pdf-file b { font-size: 11.5px; }
+  .pdf-file em { white-space: nowrap; }
 }
 
 /* 선생님 관리 */
@@ -2860,52 +2914,155 @@
   line-height: 1.45;
 }
 
-.ins__panel {
-  width: min(360px, 90%);
-  padding: 16px;
-  border-radius: 14px;
-  background: #fff;
+.growth {
+  width: min(440px, 100%);
+  padding: 14px 18px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--gray-white);
   box-shadow: var(--shadow-float);
 }
 
-.ins__panel-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 13px;
-}
-
-.ins__panel-head span {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--navy-deep);
-  color: #fff;
-  font-size: 11px;
-}
-
-.ins__spark {
-  display: grid;
-  grid-template-columns: 1fr 80px 34px;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--gray-100);
-  color: var(--ink-2);
-  font-size: 12.5px;
-}
-
-.ins__spark:last-child {
-  border-bottom: 0;
-}
-
-.ins__spark svg {
-  width: 80px;
-  height: 28px;
-}
-
-.ins__spark b {
+.growth__title {
   color: var(--ink);
-  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.growth__period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.growth__period em {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--gray-100);
+  color: var(--muted);
+  font-style: normal;
+}
+
+.growth__period .is-now {
+  border-color: var(--brand-300);
+  background: var(--brand-50);
+  color: var(--brand-500);
+  font-weight: 600;
+}
+
+.growth__unit {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.growth__plot {
+  position: relative;
+  height: 122px;
+  margin-top: 12px;
+}
+
+.growth__tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--line);
+  margin-left: 18px;
+  color: var(--subtle);
+  font-size: 10px;
+  line-height: 0;
+  text-indent: -18px;
+}
+
+.growth__groups,
+.growth__labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-left: 18px;
+}
+
+.growth__groups {
+  position: absolute;
+  inset: 0;
+}
+
+.growth__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+}
+
+.growth__bar {
+  position: relative;
+  width: 18px;
+}
+
+.growth__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--gray-300);
+  transform-origin: bottom;
+}
+
+.growth__bar.is-now i {
+  background: var(--brand-500);
+}
+
+.growth__bar em {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  color: var(--subtle);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 12px;
+  transform: translateX(-50%);
+}
+
+.growth__bar.is-now em {
+  color: var(--brand-500);
+}
+
+.growth__labels {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.growth__labels b {
+  display: block;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.growth__labels em {
+  display: inline-block;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.growth__labels .is-down { color: var(--sub-700); }
+.growth__labels .is-up { color: var(--red-500); }
+
+@media (max-width: 480px) {
+  .ins--growth { padding: 12px; }
+  .growth { padding: 14px 12px 12px; }
+  .growth__labels b { font-size: 10px; }
 }
 
 .ins--layers {
@@ -3287,4 +3444,87 @@
 .footer__motto {
   color: var(--teal);
   letter-spacing: 0.14em;
+}
+
+/* =========================================================
+   개인정보처리방침
+   ========================================================= */
+.privacy__bar {
+  border-bottom: 1px solid var(--line);
+}
+
+.privacy__bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 880px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.privacy {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 20px 96px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.privacy h1 {
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+
+.privacy h2 {
+  margin: 44px 0 12px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.privacy p + p {
+  margin-top: 10px;
+}
+
+.privacy ul {
+  margin: 10px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.privacy li + li {
+  margin-top: 4px;
+}
+
+.privacy__table {
+  margin: 14px 0;
+  overflow-x: auto;
+}
+
+.privacy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.privacy table.is-wide {
+  min-width: 640px;
+}
+
+.privacy th,
+.privacy td {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.privacy th {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
 }

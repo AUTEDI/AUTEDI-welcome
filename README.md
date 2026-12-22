@@ -25,7 +25,6 @@ src/components/landing/
     Benefits.jsx     # "무엇이 다른가요?" 3카드 — 커서 클릭 다이어그램 (반복 재생)
     Features.jsx     # 주요 기능 6카드 — 화면에 들어오면 미니 화면 모션 재생
     Insights.jsx     # 학생 기록 깊이 읽기 6카드
-    Moments.jsx      # 기존 방식과 비교 카드 가로 마키 (후기 섹션 자리)
     Consult.jsx      # 도입 안내 + Tally 상담 폼
     Footer.jsx       # 네이비 카드형 푸터
 ```
@@ -43,9 +42,9 @@ src/components/landing/
 2. 라우트
 
 ```jsx
-import Landing from "./components/landing/Landing";
+import App from "./App"; // 랜딩 + #privacy
 
-<Route path="/" element={<Landing />} />
+<Route path="/" element={<App />} />
 ```
 
 3. 의존성: `react` 만 있으면 됨 (Tailwind·애니메이션 라이브러리 안 씀)
@@ -78,16 +77,11 @@ import Landing from "./components/landing/Landing";
 
 사진 위 표시 위치는 `Hero.jsx` 의 `MARKS` (사진 기준 %) 로 조정.
 
-## 푸터 법정 정보
+## 푸터 · 개인정보처리방침
 
-`config.js` 의 `BUSINESS` 에서 관리. 비어 있는 값은 화면에 "[입력 필요]" 로 보임.
-
-- [ ] 대표자명
-- [ ] 통신판매업 신고번호
-- [ ] 호스팅 제공자
-- [ ] 상호가 사업자등록증과 같은지 (지금은 AUTEDI)
-- [ ] 이용약관 / 개인정보처리방침 페이지 (`LEGAL_LINKS`, 지금은 /terms, /privacy)
-- 사업자정보확인 링크는 공정위 페이지에 사업자등록번호를 넣어 자동 생성
+- 푸터 값은 `config.js` 의 `BUSINESS` 에서 관리
+- 개인정보처리방침: `Privacy.jsx`(화면) + `privacyContent.js`(본문). 주소는 `#privacy`, 전환은 `src/App.jsx`
+- 본문은 팀 구글 문서 원문 기준. 문서의 미완성 대괄호 문구 2곳(제11조 분석 도구, 제12조 자체 품질 개선 활용)은 뺐음
 
 ## 확인 필요
 
