@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Logo } from "../icons";
 import { TALLY_EMBED_URL, TALLY_URL, external } from "../config";
 
@@ -9,6 +9,7 @@ import { TALLY_EMBED_URL, TALLY_URL, external } from "../config";
  */
 const TALLY_SCRIPT = "https://tally.so/widgets/embed.js";
 const FORM_CROP = 229; // 가리는 윗부분: Tally 로고 150 + 여백 50 + 첫 항목 위 여백 29. Tally 에서 로고를 지우면 29
+const DONE_CROP = 200; // 제출 완료 화면에서 가리는 윗부분: 로고 150 + 여백 50 (안내 문구가 바로 이어짐)
 const FORM_BOTTOM = 12; // 제출 버튼 아래 남는 여백
 const TWO_COL_MIN = 577; // Tally 는 폭이 이보다 좁으면 2열을 1열로 바꿈
 const MIN_SCALE = 0.75; // 좌우 배치에서 폼을 줄이는 한계. 더 필요하면 카드가 길어짐
@@ -33,10 +34,19 @@ function loadTally(iframe) {
   script.addEventListener("error", start);
 }
 
-function TallyEmbed() {
+// 폼 iframe 이 보낸 '제출 완료' 메시지인지
+const isSubmitted = (e, iframe) =>
+  e.origin === "https://tally.so" &&
+  e.source === iframe.contentWindow &&
+  typeof e.data === "string" &&
+  e.data.includes("Tally.FormSubmitted");
+
+function TallyEmbed({ submitted, onSubmitted }) {
   const boxRef = useRef(null);
   const iframeRef = useRef(null);
   const [form, setForm] = useState({ height: 740, scale: 1 });
+
+  const crop = submitted ? DONE_CROP : FORM_CROP;
 
   useEffect(() => {
     const box = boxRef.current;
@@ -44,7 +54,7 @@ function TallyEmbed() {
     const sideBySide = window.matchMedia("(min-width: 1200px)");
 
     const fit = () => {
-      const height = Math.max(120, iframe.offsetHeight - FORM_CROP - FORM_BOTTOM);
+      const height = Math.max(120, iframe.offsetHeight - crop - FORM_BOTTOM);
       const width = box.clientWidth;
       // 2열이 들어갈 만한 폭이면 살짝 줄여서 2열을 유지, 휴대폰은 원래 크기의 1열
       let scale = width >= 464 ? Math.min(1, width / TWO_COL_MIN) : 1;
@@ -58,9 +68,27 @@ function TallyEmbed() {
     const observer = new ResizeObserver(fit);
     observer.observe(box);
     observer.observe(iframe);
-    loadTally(iframe);
     return () => observer.disconnect();
-  }, []);
+  }, [crop]);
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    const onMessage = (e) => isSubmitted(e, iframe) && onSubmitted();
+    window.addEventListener("message", onMessage);
+    loadTally(iframe);
+    return () => window.removeEventListener("message", onMessage);
+  }, [onSubmitted]);
+
+  // 제출하면 카드가 짧아져 안내 문구가 화면 위로 벗어날 수 있음 → 보이게 스크롤
+  useEffect(() => {
+    if (!submitted) return undefined;
+    const timer = setTimeout(() => {
+      if (boxRef.current.getBoundingClientRect().top < 80) {
+        boxRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [submitted]);
 
   return (
     <div
@@ -70,7 +98,7 @@ function TallyEmbed() {
         "--form-h": `${form.height}px`,
         "--form-scale": form.scale,
         "--form-min-scale": MIN_SCALE,
-        "--form-crop": `${FORM_CROP}px`,
+        "--form-crop": `${crop}px`,
       }}
     >
       <div className="consult__logo">
@@ -102,6 +130,9 @@ const STEPS = [
  * embed=false : 폼 열기 버튼만 보여줌 (iframe 을 못 쓰는 환경용)
  */
 export default function Consult({ embed = true }) {
+  const [submitted, setSubmitted] = useState(false);
+  const onSubmitted = useCallback(() => setSubmitted(true), []);
+
   return (
     <section id="consult" className="section section--panel consult">
       <div className="container consult__grid">
@@ -134,10 +165,12 @@ export default function Consult({ embed = true }) {
         <div className="consult__card" data-reveal style={{ transitionDelay: "80ms" }}>
           {embed ? (
             <>
-              <TallyEmbed />
-              <a href={TALLY_URL} className="consult__open" {...external}>
-                폼이 안 보이면 새 창에서 열기 <ArrowUpRight size={14} />
-              </a>
+              <TallyEmbed submitted={submitted} onSubmitted={onSubmitted} />
+              {!submitted && (
+                <a href={TALLY_URL} className="consult__open" {...external}>
+                  폼이 안 보이면 새 창에서 열기 <ArrowUpRight size={14} />
+                </a>
+              )}
             </>
           ) : (
             <div className="consult__cta-card">
