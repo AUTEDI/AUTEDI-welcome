@@ -3,40 +3,33 @@ import essayUrl from "../assets/sample-essay.jpg";
 import { Check, Chevron, FigmaIcon } from "../icons";
 import { EASE_SOFT, hide, soft, useMarquee, useSequence } from "../motion";
 
-/* 1. 4개 영역 고정 기준 — 태그 구름 */
-const AREA_TAGS = ["문법 및 철자", "어휘 및 표현", "문장 구성", "내용 및 요약"];
-const DETAIL_TAGS = [
-  "동사 형태",
-  "수일치",
-  "시제",
-  "관사",
-  "전치사",
-  "철자",
-  "단어 선택",
-  "자연스러운 표현",
-  "어순",
-  "연결어",
-  "문단 흐름",
-  "주제 문장",
-  "요약 정확도",
-  "세부 내용",
+/* 1. 4개 영역 고정 기준 — 영역 카드 4개가 하나씩 나타남 */
+const AREAS = [
+  { icon: "catGrammar", name: "문법 및 철자" },
+  { icon: "catVocab", name: "어휘 및 표현" },
+  { icon: "catStructure", name: "문장 구성" },
+  { icon: "catContent", name: "내용 및 요약" },
 ];
 
-function AreaTags() {
+function AreaCards() {
+  const ref = useRef(null);
+  const run = useCallback((q, root) => {
+    const cards = [...root.querySelectorAll("[data-area]")];
+    cards.forEach(hide);
+    cards.forEach((el, i) => q.at(300 + i * 220, () => soft(el, 0.94, 700, 10)));
+  }, []);
+  useSequence(ref, run);
+
   return (
-    <div className="ins ins--tags">
-      <div className="ins__tags">
-        {AREA_TAGS.map((t) => (
-          <span key={t} className="chip chip--on">
-            {t}
-          </span>
+    <div ref={ref} className="ins ins--areas">
+      <ul className="areas">
+        {AREAS.map((a) => (
+          <li key={a.name} data-area>
+            <FigmaIcon name={a.icon} />
+            <b>{a.name}</b>
+          </li>
         ))}
-        {DETAIL_TAGS.map((t) => (
-          <span key={t} className="chip">
-            {t}
-          </span>
-        ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -246,7 +239,7 @@ function Permissions() {
 }
 
 const CARDS = [
-  { title: "4개 영역 고정 기준", desc: "모든 선생님이 같은 기준으로 첨삭하고, 같은 기준으로 기록이 남아요", Visual: AreaTags },
+  { title: "4개 영역 고정 기준", desc: "모든 선생님이 같은 기준으로 첨삭하고, 같은 기준으로 기록이 남아요", Visual: AreaCards },
   { title: "AI 인사이트", desc: "반복되는 실수와 우선 학습 영역, 다음 수업 코칭 포인트까지", Visual: InsightCards },
   { title: "성장 리포트", desc: "지난달과 이번 달의 영역별 오류를 막대그래프로 한눈에 비교해요", Visual: GrowthReport },
   { title: "원본은 그대로", desc: "AI 첨삭은 원본 위 별도 레이어로 표시돼 학습지가 보존돼요", Visual: LayerView },

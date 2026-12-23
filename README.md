@@ -42,7 +42,7 @@ src/components/landing/
 2. 라우트
 
 ```jsx
-import App from "./App"; // 랜딩 + #privacy
+import App from "./App"; // 랜딩 + #privacy + #marketing
 
 <Route path="/" element={<App />} />
 ```
@@ -54,7 +54,7 @@ import App from "./App"; // 랜딩 + #privacy
 - 링크는 `config.js` 의 `TALLY_FORM_ID` 하나만 바꾸면 전부 바뀜
 - 상담 섹션에 Tally 폼이 페이지 안에 바로 들어가 있음 (새 창 이동 없음)
   - Tally 공식 embed 스크립트(`tally.so/widgets/embed.js`)로 폼 길이에 맞춰 높이 자동 조절 → 스크롤바 없이 전체 폼이 보임
-  - 스크립트를 못 불러오면 고정 높이(560px) iframe 으로라도 보임
+  - 스크립트를 못 불러오면 고정 높이 iframe 으로라도 보임
   - `<Landing consultEmbed={false} />` 로 끄면 '폼 열기' 버튼만 나옴
 - 헤더 "무료 상담 신청" → 페이지 안 상담 섹션(#consult)으로 스크롤
 - "소개서 받기" 버튼은 없앰 (이 사이트가 서비스 소개서를 대체)
@@ -81,7 +81,8 @@ import App from "./App"; // 랜딩 + #privacy
 
 - 푸터 값은 `config.js` 의 `BUSINESS` 에서 관리
 - 개인정보처리방침: `Privacy.jsx`(화면) + `privacyContent.js`(본문). 주소는 `#privacy`, 전환은 `src/App.jsx`
-- 본문은 팀 구글 문서 원문 기준. 문서의 미완성 대괄호 문구 2곳(제11조 분석 도구, 제12조 자체 품질 개선 활용)은 뺐음
+- 마케팅 정보 활용 동의: 본문은 `marketingContent.js`, 주소는 `#marketing`. Tally 폼 안의 링크가 이 주소를 엶
+- 본문은 팀 구글 문서 원문 그대로 (2026-12-23 수정본 기준)
 
 ## 확인 필요
 

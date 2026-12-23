@@ -1,15 +1,84 @@
-import { ArrowUpRight, Check } from "../icons";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Logo } from "../icons";
 import { TALLY_EMBED_URL, TALLY_URL, external } from "../config";
 
 /*
  * Tally 폼을 페이지 안에 바로 띄움.
- * 카드 높이를 왼쪽 내용과 위·아래 맞추고, 폼이 더 길면 폼 안에서 스크롤됨.
- * 폼 맨 위의 로고·여백은 Tally 임베드 옵션으로 못 빼서 위로 밀어 올려 가림 (landing.css --tally-crop).
+ * 높이는 Tally 공식 스크립트(dynamicHeight)가 폼 내용에 맞춰 iframe 에 넣어 줌 → 항목을 바꿔도 코드 수정 불필요.
+ * Tally 폼 자체 로고는 위아래 여백이 커서 가리고 페이지 로고를 넣음.
  */
+const TALLY_SCRIPT = "https://tally.so/widgets/embed.js";
+const FORM_CROP = 229; // 가리는 윗부분: Tally 로고 150 + 여백 50 + 첫 항목 위 여백 29. Tally 에서 로고를 지우면 29
+const FORM_BOTTOM = 12; // 제출 버튼 아래 남는 여백
+const TWO_COL_MIN = 577; // Tally 는 폭이 이보다 좁으면 2열을 1열로 바꿈
+const MIN_SCALE = 0.75; // 좌우 배치에서 폼을 줄이는 한계. 더 필요하면 카드가 길어짐
+const LOGO_H = 62; // 로고 + 폼과의 간격 (landing.css 와 같은 값)
+
+function loadTally(iframe) {
+  const start = () => {
+    if (window.Tally) window.Tally.loadEmbeds();
+    else if (!iframe.src) iframe.src = iframe.dataset.tallySrc; // 스크립트가 막힌 환경
+  };
+  if (window.Tally) {
+    start();
+    return;
+  }
+  let script = document.querySelector(`script[src="${TALLY_SCRIPT}"]`);
+  if (!script) {
+    script = document.createElement("script");
+    script.src = TALLY_SCRIPT;
+    document.body.appendChild(script);
+  }
+  script.addEventListener("load", start);
+  script.addEventListener("error", start);
+}
+
 function TallyEmbed() {
+  const boxRef = useRef(null);
+  const iframeRef = useRef(null);
+  const [form, setForm] = useState({ height: 740, scale: 1 });
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const iframe = iframeRef.current;
+    const sideBySide = window.matchMedia("(min-width: 1200px)");
+
+    const fit = () => {
+      const height = Math.max(120, iframe.offsetHeight - FORM_CROP - FORM_BOTTOM);
+      const width = box.clientWidth;
+      // 2열이 들어갈 만한 폭이면 살짝 줄여서 2열을 유지, 휴대폰은 원래 크기의 1열
+      let scale = width >= 464 ? Math.min(1, width / TWO_COL_MIN) : 1;
+      if (sideBySide.matches) {
+        scale = Math.max(MIN_SCALE, Math.min(scale, (box.clientHeight - LOGO_H) / height));
+      }
+      scale = Math.floor(scale * 1000) / 1000;
+      setForm((prev) => (prev.height === height && prev.scale === scale ? prev : { height, scale }));
+    };
+
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    observer.observe(iframe);
+    loadTally(iframe);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="consult__tally">
-      <iframe src={TALLY_EMBED_URL} title="AUTEDI 무료 상담 신청" loading="lazy" frameBorder="0" />
+    <div
+      ref={boxRef}
+      className="consult__tally"
+      style={{
+        "--form-h": `${form.height}px`,
+        "--form-scale": form.scale,
+        "--form-min-scale": MIN_SCALE,
+        "--form-crop": `${FORM_CROP}px`,
+      }}
+    >
+      <div className="consult__logo">
+        <Logo />
+      </div>
+      <div className="consult__form">
+        <iframe ref={iframeRef} data-tally-src={TALLY_EMBED_URL} title="AUTEDI 무료 상담 신청" frameBorder="0" />
+      </div>
     </div>
   );
 }

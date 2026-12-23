@@ -51,15 +51,23 @@ const PROGRESS = ["이미지 인식", "AI 첨삭 생성", "첨삭 생성 완료"
 /* ---------- 디자인 크기 그대로 그리고 화면 폭에 맞춰 축소 ---------- */
 const FRAME_W = 1440;
 const FRAME_H = 900; // Figma 원본 화면 비율 1440 x 900
+// 휴대폰: 그대로 줄이면 글자를 읽을 수 없어 세로로 재배치한 화면을 사용 (landing.css 의 .is-compact)
+const COMPACT_MAX = 560;
+const COMPACT_W = 480;
+const COMPACT_H = 740;
 
 function ScaledFrame({ children }) {
   const wrapRef = useRef(null);
-  const [scale, setScale] = useState(0.78);
+  const [width, setWidth] = useState(() => Math.min(1120, window.innerWidth - 40));
+  const compact = width <= COMPACT_MAX;
+  const frameW = compact ? COMPACT_W : FRAME_W;
+  const frameH = compact ? COMPACT_H : FRAME_H;
+  const scale = compact ? width / frameW : Math.min(1, width / frameW);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
-    const update = () => setScale(Math.min(1, wrap.clientWidth / FRAME_W));
+    const update = () => setWidth(wrap.clientWidth);
     update();
     const observer = new ResizeObserver(update);
     observer.observe(wrap);
@@ -67,8 +75,11 @@ function ScaledFrame({ children }) {
   }, []);
 
   return (
-    <div ref={wrapRef} className="scaled-frame" style={{ height: FRAME_H * scale }}>
-      <div className="scaled-frame__inner" style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})` }}>
+    <div ref={wrapRef} className="scaled-frame" style={{ height: frameH * scale }}>
+      <div
+        className={`scaled-frame__inner${compact ? " is-compact" : ""}`}
+        style={{ width: frameW, height: frameH, transform: `scale(${scale})` }}
+      >
         {children}
       </div>
     </div>

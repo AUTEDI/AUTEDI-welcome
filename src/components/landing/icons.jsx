@@ -149,6 +149,20 @@ export function SearchIcon({ size = 14 }) {
   );
 }
 
+export function MenuIcon({ open = false }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <path
+        d={open ? "M5 5 L17 17 M17 5 L5 17" : "M3 6 H19 M3 11 H19 M3 16 H19"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function XIcon({ size = 12 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 12 12" aria-hidden="true">

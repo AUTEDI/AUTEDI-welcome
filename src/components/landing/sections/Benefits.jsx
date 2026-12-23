@@ -152,14 +152,14 @@ const ORBIT = [
 function AllInOneDiagram() {
   const ref = useRef(null);
   const run = useCallback((q, root) => {
-    const button = root.querySelector("[data-button]");
+    const card = root.querySelector("[data-card]");
     const cursor = root.querySelector("[data-cursor]");
     const badges = [...root.querySelectorAll("[data-badge]")];
     badges.forEach(hide);
 
     q.at(700, () => {
       click(cursor, 500);
-      press(button, 500);
+      press(card, 500);
       badges.forEach((el, i) =>
         q.at(400 + i * 320, () => {
           el.animate(
@@ -188,12 +188,9 @@ function AllInOneDiagram() {
       ))}
       <div className="dgm__hub">
         <span className="dgm__hub-back" aria-hidden="true" />
-        <div className="dgm__hub-card">
+        <div className="dgm__hub-card" data-card>
           <LogoMark size={34} />
           <b>AUTEDI</b>
-          <span className="dgm__hub-btn" data-button>
-            한 곳에서
-          </span>
           <span className="dgm__cursor dgm__cursor--hub" data-cursor>
             <Cursor />
           </span>

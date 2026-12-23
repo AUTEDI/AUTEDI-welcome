@@ -1,6 +1,5 @@
 import "./landing.css";
 import { Logo } from "./icons";
-import { PRIVACY_SECTIONS } from "./privacyContent";
 import Footer from "./sections/Footer";
 
 function Block({ block }) {
@@ -40,7 +39,8 @@ function Block({ block }) {
   );
 }
 
-export default function Privacy() {
+/* 개인정보처리방침·마케팅 동의 같은 약관 문서 화면 (본문은 App.jsx 가 넘겨 줌) */
+export default function Privacy({ title, sections }) {
   return (
     <div className="lp">
       <header className="privacy__bar">
@@ -54,8 +54,8 @@ export default function Privacy() {
         </div>
       </header>
       <main className="privacy">
-        <h1 className="type-h2">개인정보 처리방침</h1>
-        {PRIVACY_SECTIONS.map((section, i) => (
+        <h1 className="type-h2">{title}</h1>
+        {sections.map((section, i) => (
           <section key={section.title || "intro"}>
             {section.title && <h2>{section.title}</h2>}
             {section.blocks.map((block, j) => (
