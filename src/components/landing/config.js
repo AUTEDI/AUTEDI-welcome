@@ -11,8 +11,8 @@ export const external = { target: "_blank", rel: "noopener noreferrer" };
 /* ---------- 푸터 사업자 정보 ---------- */
 export const BUSINESS = {
   companyName: "AUTEDI",
-  ceo: "이정민",
-  address: "서울특별시 마포구 와우산로 94",
+  ceo: "정승우",
+  address: "경기도 용인시 기흥구 마북로 139, 108동 1001호(마북동, 교동마을현대필그린아파트)",
   phone: "010-3839-2954",
   email: "contact@autedi.co.kr",
   bizNo: "362-25-02103", // 사업자등록번호

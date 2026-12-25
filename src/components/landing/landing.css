@@ -3749,6 +3749,7 @@
 }
 
 .footer__biz dt {
+  flex: none; /* 주소가 길어도 항목 이름이 줄바꿈되지 않게 */
   color: var(--brand-300);
 }
 

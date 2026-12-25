@@ -460,11 +460,11 @@ export const PRIVACY_SECTIONS = [
     "blocks": [
       {
         "type": "p",
-        "text": "회사명: 오테디(AUTEDI) | 대표자: 이정민 | 사업자등록번호: 362-25-02103"
+        "text": "회사명: 오테디(AUTEDI) | 대표자: 정승우 | 사업자등록번호: 362-25-02103"
       },
       {
         "type": "p",
-        "text": "주소: 서울시 마포구 와우산로 94 | 이메일: contact@autedi.co.kr"
+        "text": "주소: 경기도 용인시 기흥구 마북로 139, 108동 1001호(마북동, 교동마을현대필그린아파트) | 이메일: contact@autedi.co.kr"
       },
       {
         "type": "p",
