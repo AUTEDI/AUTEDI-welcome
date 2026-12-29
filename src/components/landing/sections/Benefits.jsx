@@ -210,7 +210,7 @@ export default function Benefits() {
   return (
     <section id="benefits" className="section benefits">
       <h2 className="type-h1 section__title section__title--center" data-reveal>
-        AUTEDI의 AI 첨삭,
+        오테디(AUTEDI)의 AI 첨삭,
         <br />
         무엇이 다른가요?
       </h2>

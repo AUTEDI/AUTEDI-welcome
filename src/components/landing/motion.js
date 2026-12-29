@@ -1,5 +1,8 @@
 // 랜딩 모션 유틸 — 라이브러리 없이 IntersectionObserver + Web Animations API 로만 구현
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+
+// 빌드할 때 HTML 을 미리 만드는 환경(window 없음)에서는 useLayoutEffect 경고가 나므로 바꿔 씀
+export const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export const EASE_POP = "cubic-bezier(0.2, 1.35, 0.36, 1)";
 export const EASE_RISE = "cubic-bezier(0.2, 1.2, 0.36, 1)";

@@ -6,7 +6,23 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>AUTEDI — AI 첨삭 업무관리</title>
+    <title>오테디(AUTEDI) | 영어 학원 AI 첨삭·학원관리</title>
+    <meta name="description" content="오테디(AUTEDI)는 영어 학원과 과외 선생님을 위한 AI 첨삭·학생관리 서비스입니다. 영어 첨삭부터 수업 기록, 피드백 관리까지 학원관리를 한곳에서 해결하세요." />
+    <!-- 검색에 노출할 대표 주소. autedi.co.kr 에도 같은 페이지가 떠 있어 welcome 으로 모음 -->
+    <link rel="canonical" href="https://welcome.autedi.co.kr/" />
+
+    <!-- 카카오톡 등에 링크를 공유할 때 보이는 미리보기 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="오테디(AUTEDI)" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://welcome.autedi.co.kr/" />
+    <meta property="og:title" content="오테디(AUTEDI) | 영어 학원 AI 첨삭·학원관리" />
+    <meta property="og:description" content="영어 첨삭부터 수업 기록, 피드백 관리까지 학원관리를 한곳에서 해결하세요." />
+    <meta property="og:image" content="https://welcome.autedi.co.kr/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="오테디(AUTEDI) 첨삭은 빠르게, 피드백은 쌓이게." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
@@ -14,7 +30,12 @@
     <style>
       html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       body { margin: 0; }
+      .is-doc #root { visibility: hidden; }
     </style>
+    <!-- HTML 에는 랜딩 본문이 들어 있으므로, 약관 주소로 들어오면 화면이 바뀔 때까지 가림 (App.jsx 가 해제) -->
+    <script>
+      if (/^#(privacy|marketing)$/.test(location.hash)) document.documentElement.classList.add("is-doc");
+    </script>
   </head>
   <body>
     <div id="root"></div>

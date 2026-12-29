@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import essayUrl from "../assets/sample-essay.jpg";
 import {
   ChevronSide,
@@ -11,7 +11,7 @@ import {
   SearchIcon,
   XIcon,
 } from "../icons";
-import { EASE_SOFT, click, hide, moveCursor, pop, press, resetUnderline, rise, setCursor, soft, typeText, underline, useSequence } from "../motion";
+import { EASE_SOFT, click, hide, moveCursor, pop, press, resetUnderline, rise, setCursor, soft, typeText, underline, useBrowserLayoutEffect, useSequence } from "../motion";
 
 /*
  * 히어로 앱 화면 = Figma 'UI > 첨삭' 플로우를 그대로 옮긴 것 (1440 x 900 기준)
@@ -58,13 +58,13 @@ const COMPACT_H = 740;
 
 function ScaledFrame({ children }) {
   const wrapRef = useRef(null);
-  const [width, setWidth] = useState(() => Math.min(1120, window.innerWidth - 40));
+  const [width, setWidth] = useState(1120);
   const compact = width <= COMPACT_MAX;
   const frameW = compact ? COMPACT_W : FRAME_W;
   const frameH = compact ? COMPACT_H : FRAME_H;
   const scale = compact ? width / frameW : Math.min(1, width / frameW);
 
-  useEffect(() => {
+  useBrowserLayoutEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
     const update = () => setWidth(wrap.clientWidth);
@@ -657,7 +657,7 @@ export default function Hero() {
           </span>
         </h1>
         <p className="hero__sub type-h3 animate-appear">
-          영어 글쓰기 교육기관을 위한 올인원 AI 첨삭 업무관리 서비스
+          영어 학원과 과외 선생님을 위한 올인원 AI 첨삭 업무관리 서비스
         </p>
       </div>
 

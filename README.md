@@ -77,6 +77,13 @@ import App from "./App"; // 랜딩 + #privacy + #marketing
 
 사진 위 표시 위치는 `Hero.jsx` 의 `MARKS` (사진 기준 %) 로 조정.
 
+## 검색 노출
+
+- 대표 주소는 `https://welcome.autedi.co.kr/` 하나. 제목·설명·canonical·공유 미리보기(OG)는 `index.html`, 미리보기 이미지는 `public/og-image.png`
+- `public/robots.txt`, `public/sitemap.xml` 도 같은 주소 기준
+- `npm run build` 가 `scripts/prerender.mjs` 로 랜딩 본문을 `dist/index.html` 에 미리 넣음 → 자바스크립트 없이도 내용이 읽힘
+- 첫 렌더에서 `window` 를 쓰거나 화면마다 다른 값을 그리면 미리 넣은 HTML 과 어긋남. 그런 값은 effect 안에서 읽을 것
+
 ## 푸터 · 개인정보처리방침
 
 - 푸터 값은 `config.js` 의 `BUSINESS` 에서 관리

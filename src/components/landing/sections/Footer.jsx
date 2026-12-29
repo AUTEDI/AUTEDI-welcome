@@ -1,9 +1,14 @@
+import { useEffect, useState } from "react";
 import { Logo } from "../icons";
 import { BUSINESS, PRIVACY_HASH } from "../config";
 
+const BUILD_YEAR = __BUILD_YEAR__; // vite.config.js 의 define
+
 /* 상담 섹션 바로 아래에 붙는 법정 정보 푸터 */
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // 빌드한 해가 HTML 에 들어가 있으므로, 해가 바뀌면 화면이 붙은 뒤 올해로 고침
+  const [year, setYear] = useState(BUILD_YEAR);
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="footer">
